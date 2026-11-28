@@ -1,15 +1,21 @@
-{inputs, ...}: {
+{
+  config,
+  inputs,
+  ...
+}: let
+  flakeConfig = config;
+in {
+  flake.wrappers.starship = {
+    imports = [inputs.nix-wrapper-modules.wrapperModules.starship];
+    preset = [
+      "nerd-font-symbols"
+    ];
+  };
+
   flake.aspects.starship = {
-    nixos = {pkgs, ...}: let
-      starship-wrapped = inputs.nix-wrapper-modules.wrappers.starship.wrap {
-        inherit pkgs;
-        preset = [
-          "nerd-font-symbols"
-        ];
-      };
-    in {
+    nixos = {pkgs, ...}: {
       environment.systemPackages = [
-        starship-wrapped
+        (flakeConfig.flake.wrappers.starship.wrap {inherit pkgs;})
       ];
     };
   };
