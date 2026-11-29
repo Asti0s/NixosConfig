@@ -84,12 +84,7 @@
             packages = [
               "npm:pi-web-access"
             ];
-            extensions = [
-              "-builtin:codemode"
-              "-builtin:tool-search"
-              "-builtin:llama.cpp"
-              "-builtin:mcp"
-            ];
+            defaultTools = ["+codemode" "+tool_search"];
           });
 
           modelsJson = pkgs.writeText "models.json" (
