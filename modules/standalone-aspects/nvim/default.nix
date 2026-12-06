@@ -1,3 +1,0 @@
-{
-  flake.aspects.nvim = {};
-}
