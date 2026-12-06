@@ -37,6 +37,7 @@
         ga = "${lib.getExe pkgs.git} add";
         gp = "${lib.getExe pkgs.git} pull";
         gP = "${lib.getExe pkgs.git} push";
+        gs = "${lib.getExe pkgs.git} status";
         l = "${lib.getExe pkgs.eza} -la ${ezaArgs}";
         ls = "${lib.getExe pkgs.eza} ${ezaArgs}";
         ll = "${lib.getExe pkgs.eza} -l ${ezaArgs}";
