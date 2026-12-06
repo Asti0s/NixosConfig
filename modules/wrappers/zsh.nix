@@ -22,14 +22,14 @@
         pkgs.ripgrep
         pkgs.zoxide
         pkgs.fzf
+        pkgs.zsh-autosuggestions
+        pkgs.zsh-syntax-highlighting
         starship
       ];
 
       zshAliases = {
         cat = lib.getExe pkgs.bat;
-        find = lib.getExe pkgs.fd;
         fd = lib.getExe pkgs.fd;
-        grep = lib.getExe pkgs.ripgrep;
         rg = lib.getExe pkgs.ripgrep;
         c = "clear";
         lg = lib.getExe pkgs.lazygit;
@@ -49,29 +49,66 @@
         # --- History config ---
         HISTFILE="$HOME/.zsh_history"
 
-        HISTSIZE="10000"
-        SAVEHIST="10000"
+        HISTSIZE=10000
+        SAVEHIST=10000
 
-        set_opts=(
-          HIST_IGNORE_ALL_DUPS
-          HIST_IGNORE_DUPS
-          HIST_SAVE_NO_DUPS
-          HIST_EXPIRE_DUPS_FIRST
-          HIST_IGNORE_SPACE
-          HIST_REDUCE_BLANKS
-          HIST_VERIFY
-          SHARE_HISTORY
-          INC_APPEND_HISTORY
+        setopt HIST_IGNORE_ALL_DUPS \
+          HIST_IGNORE_DUPS \
+          HIST_SAVE_NO_DUPS \
+          HIST_EXPIRE_DUPS_FIRST \
+          HIST_IGNORE_SPACE \
+          HIST_REDUCE_BLANKS \
+          HIST_VERIFY \
+          HIST_FIND_NO_DUPS \
+          HIST_NO_STORE \
+          HIST_FCNTL_LOCK \
+          SHARE_HISTORY \
           EXTENDED_HISTORY
-          APPEND_HISTORY
-          HIST_NO_STORE
-          HIST_FCNTL_LOCK
-          autocd
-        )
-        for opt in "''${set_opts[@]}"; do
-         setopt "$opt"
-        done
-        unset opt set_opts
+
+
+        # --- Options ---
+        setopt AUTOCD \
+          INTERACTIVE_COMMENTS \
+          AUTO_PUSHD \
+          PUSHD_IGNORE_DUPS \
+          EXTENDED_GLOB \
+          COMPLETE_IN_WORD \
+          ALWAYS_TO_END \
+          AUTO_MENU
+        unsetopt BEEP
+
+
+        # --- Completion ---
+        zmodload zsh/complist
+
+        _cache="''${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
+        mkdir -p "$_cache"
+        autoload -Uz compinit
+        compinit -d "$_cache/compdump"
+        unset _cache
+
+        zstyle ':completion:*' menu select
+        zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|=*'
+        zstyle ':completion:*' group-name ""
+        zstyle ':completion:*:descriptions' format '[%d]'
+
+
+        # --- Keybindings ---
+        autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+        zle -N up-line-or-beginning-search
+        zle -N down-line-or-beginning-search
+        bindkey '^[[A' up-line-or-beginning-search
+        bindkey '^[[B' down-line-or-beginning-search
+        bindkey '^[[1;5C' forward-word
+        bindkey '^[[1;5D' backward-word
+
+
+        # --- Environment ---
+        export PAGER=less
+        export LESS="-R -F -X"
+        export SYSTEMD_PAGER=less
+        export SYSTEMD_LESS="$LESS"
+        export BAT_THEME=ansi
 
 
         # --- zoxide config ---
@@ -90,6 +127,21 @@
 
         # --- starship config ---
         eval "$(${lib.getExe starship} init zsh)"
+
+
+        # --- Autosuggestions ---
+        ZSH_AUTOSUGGEST_STRATEGY=(history)
+        ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=245'
+        ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
+        ZSH_AUTOSUGGEST_ACCEPT_WIDGETS=(end-of-line)
+
+        source ${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+        bindkey '^ ' autosuggest-accept
+
+
+        # --- Syntax highlighting ---
+        source ${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
       '';
     };
 }
