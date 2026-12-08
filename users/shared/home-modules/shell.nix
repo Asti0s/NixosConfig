@@ -38,6 +38,10 @@
       extraConfig = ''
         set -ga terminal-overrides ",*:Tc"
 
+        # Forward underline styles
+        set -as terminal-features ",*:usstyle"
+        set -as terminal-overrides ',*:Setulc=\E[58::2::::%p1%{65536}%/%d::%p1%{256}%/%{255}%&%d::%p1%{255}%&%dm'
+
         # https://pi.dev/docs/latest/tmux
         set -g extended-keys on
         set -g extended-keys-format csi-u

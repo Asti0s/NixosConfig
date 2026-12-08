@@ -41,6 +41,7 @@
       statix
       deadnix
       python3
+      cargo
     ];
   };
 
