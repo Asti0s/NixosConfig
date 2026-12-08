@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+  "runtime.version": "LuaJIT",
+  "diagnostics.globals": [
+    "vim",
+    "jit"
+  ],
+  "workspace.library": [
+    "./.nvim-runtime/lua"
+  ],
+  "workspace.checkThirdParty": false,
+  "diagnostics.libraryFiles": "Disable",
+  "diagnostics.disable": [
+    "luadoc-miss-see-name"
+  ],
+  "files.exclude": {
+    ".nvim-runtime": true
+  }
+}

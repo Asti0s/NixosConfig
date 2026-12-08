@@ -39,7 +39,6 @@
       fd = lib.getExe pkgs.fd;
       rg = lib.getExe pkgs.ripgrep;
       c = "clear";
-      v = "nvim";
       lg = lib.getExe pkgs.lazygit;
       gc = "${lib.getExe pkgs.git} commit";
       ga = "${lib.getExe pkgs.git} add";

@@ -2,9 +2,8 @@
   inputs,
   config,
   ...
-}:
-let
-  hostConfig = { config, ... }: {
+}: let
+  hostConfig = {config, ...}: {
     system.stateVersion = "27.05";
     nixpkgs.hostPlatform = "x86_64-linux";
     networking.hostName = "vm";
@@ -31,7 +30,7 @@ let
       };
     };
 
-    imports = [ inputs.self.wrappers.pi.install ];
+    imports = [inputs.self.wrappers.pi.install];
 
     wrappers.pi = {
       enable = true;
@@ -40,8 +39,7 @@ let
       exaApiKeyFile = config.sops.secrets.EXA_API_KEY.path;
     };
   };
-in
-{
+in {
   flake.nixosConfigurations.vm = inputs.nixpkgs.lib.nixosSystem {
     modules =
       (with config.flake.modules.nixos; [
@@ -49,6 +47,7 @@ in
         nix-store-optimization
         swap
         zsh
+        nvim
       ])
       ++ [
         inputs.sops-nix.nixosModules.sops

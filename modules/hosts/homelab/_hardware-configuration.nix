@@ -2,8 +2,7 @@
   config,
   lib,
   ...
-}:
-{
+}: {
   boot = {
     initrd = {
       availableKernelModules = [
@@ -13,10 +12,10 @@
         "usbhid"
         "sd_mod"
       ];
-      kernelModules = [ ];
+      kernelModules = [];
     };
-    kernelModules = [ "kvm-intel" ];
-    extraModulePackages = [ ];
+    kernelModules = ["kvm-intel"];
+    extraModulePackages = [];
   };
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";

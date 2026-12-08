@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  flake.wrappers.tmux = {pkgs, ...}: {
+  flake.wrappers.tmux = {
     imports = [inputs.nix-wrapper-modules.wrapperModules.tmux];
 
     prefix = "C-a";
@@ -22,7 +22,8 @@
 
     configAfter = ''
       # --- terminal capabilities ---
-      set -as terminal-features ",*:RGB"
+      set -as terminal-features ",*:RGB:usstyle"
+      set -as terminal-overrides ',*:Setulc=\E[58::2::::%p1%{65536}%/%d::%p1%{256}%/%{255}%&%d::%p1%{255}%&%dm'
       set -g extended-keys on
       set -g extended-keys-format csi-u
       set -s set-clipboard on
