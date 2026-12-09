@@ -18,10 +18,9 @@
     system.stateVersion = "26.05";
     nixpkgs.hostPlatform = "x86_64-linux";
 
-    fast-note-sync.ports = [
-      "${homelabIp}:9000"
-      "${tailnetIp}:9000"
-    ];
+    fast-note-sync.ports = ["${tailnetIp}:9000"];
+
+    hermes.ports = ["${tailnetIp}:9120"];
 
     environment.systemPackages = with pkgs; [
       cryptsetup
@@ -155,6 +154,7 @@
       nix-store-optimization
       swap
       fast-note-sync
+      hermes
     ])
     ++ [
       inputs.disko.nixosModules.disko
