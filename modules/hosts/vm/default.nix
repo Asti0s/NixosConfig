@@ -3,7 +3,7 @@
   config,
   ...
 }: let
-  hostConfig = {config, ...}: {
+  hostConfig = {
     system.stateVersion = "27.05";
     nixpkgs.hostPlatform = "x86_64-linux";
     networking.hostName = "vm";
@@ -29,15 +29,6 @@
         EXA_API_KEY.owner = "asti0s";
       };
     };
-
-    imports = [inputs.self.wrappers.pi.install];
-
-    wrappers.pi = {
-      enable = true;
-      openrouterApiKeyFile = config.sops.secrets.OPENROUTER_API_KEY.path;
-      tinyfishApiKeyFile = config.sops.secrets.TINYFISH_API_KEY.path;
-      exaApiKeyFile = config.sops.secrets.EXA_API_KEY.path;
-    };
   };
 in {
   flake.nixosConfigurations.vm = inputs.nixpkgs.lib.nixosSystem {
@@ -48,6 +39,7 @@ in {
         swap
         zsh
         nvim
+        pi
       ])
       ++ [
         inputs.sops-nix.nixosModules.sops

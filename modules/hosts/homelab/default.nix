@@ -3,24 +3,21 @@
   config,
   ...
 }: let
-  homelabIp = "192.168.1.28";
-  tailnetIp = "100.72.163.111";
+  net = {
+    hostname = "homelab";
+    lanIp = "192.168.1.28";
+    tailnetIp = "100.72.163.111";
+  };
 
-  hostConfig = {
-    pkgs,
-    config,
-    ...
-  }: {
+  hostConfig = {pkgs, ...}: {
     imports = [
       ./_hardware-configuration.nix
     ];
 
+    _module.args.net = net;
+
     system.stateVersion = "26.05";
     nixpkgs.hostPlatform = "x86_64-linux";
-
-    fast-note-sync.ports = ["${tailnetIp}:9000"];
-
-    hermes.ports = ["${tailnetIp}:9120"];
 
     environment.systemPackages = with pkgs; [
       cryptsetup
@@ -33,7 +30,6 @@
       age.sshKeyPaths = ["/etc/ssh/ssh_host_ed25519_key"];
       defaultSopsFormat = "json";
       defaultSopsFile = ./secrets/secrets.json;
-      secrets.TAILSCALE_AUTH_KEY = {};
     };
 
     services = {
@@ -50,25 +46,16 @@
           ignore_system_dns = true;
         };
       };
-      tailscale = {
-        enable = true;
-        useRoutingFeatures = "server";
-        authKeyFile = config.sops.secrets.TAILSCALE_AUTH_KEY.path;
-        extraUpFlags = [
-          "--hostname=homelab"
-          "--advertise-routes=${homelabIp}/32"
-        ];
-      };
     };
 
     networking = {
-      hostName = "homelab";
+      hostName = net.hostname;
       useDHCP = false;
       defaultGateway = "192.168.1.1";
       nameservers = ["127.0.0.1"];
       interfaces.enp2s0.ipv4.addresses = [
         {
-          address = "${homelabIp}";
+          address = net.lanIp;
           prefixLength = 24;
         }
       ];
@@ -153,6 +140,7 @@
       base
       nix-store-optimization
       swap
+      tailscale-server
       fast-note-sync
       hermes
     ])
@@ -176,7 +164,7 @@ in {
 
       homelab = {
         deployment = {
-          targetHost = homelabIp;
+          targetHost = net.lanIp;
           targetUser = "root";
         };
 
