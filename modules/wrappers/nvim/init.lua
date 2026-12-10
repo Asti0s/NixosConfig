@@ -72,12 +72,14 @@ do
         vim.diagnostic.config({
                 update_in_insert = true,
                 severity_sort = true,
-                float = { border = "rounded", source = "if_many" },
+                float = { source = "if_many" },
                 underline = true,
 
                 -- Text shows up underneath the line
+                virtual_text = false,
                 virtual_lines = true,
 
+                -- Auto open the float while jumping
                 jump = {
                         on_jump = function(_, bufnr)
                                 vim.diagnostic.open_float({
@@ -89,12 +91,17 @@ do
                 },
         })
 
-        -- Undercurl diagnostics
-        for _, hl in ipairs(vim.fn.getcompletion("DiagnosticUnderline", "highlight")) do
-                vim.api.nvim_set_hl(0, hl, {
-                        undercurl = true,
-                        sp = vim.api.nvim_get_hl(0, { name = hl }).sp,
-                        cterm = { underline = true },
-                })
+        -- Force diagnostic underline to be curly
+        for _, sev in ipairs({ "Error", "Warn", "Info", "Hint", "Ok" }) do
+                vim.cmd(("hi DiagnosticUnderline%s gui=undercurl"):format(sev))
         end
+
+        -- Open quickfix list
+        vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
+
+        -- CTRL+<hjkl> to navigate between windows
+        vim.keymap.set("n", "<C-h>", "<C-w><C-h>", { desc = "Move focus to the left window" })
+        vim.keymap.set("n", "<C-l>", "<C-w><C-l>", { desc = "Move focus to the right window" })
+        vim.keymap.set("n", "<C-j>", "<C-w><C-j>", { desc = "Move focus to the lower window" })
+        vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper window" })
 end
