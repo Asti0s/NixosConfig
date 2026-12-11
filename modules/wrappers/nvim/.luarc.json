@@ -3,7 +3,8 @@
   "runtime.version": "LuaJIT",
   "diagnostics.globals": [
     "vim",
-    "jit"
+    "jit",
+    "MiniIcons"
   ],
   "workspace.library": [
     "./.nvim-runtime/lua"
