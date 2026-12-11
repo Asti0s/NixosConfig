@@ -10,6 +10,9 @@ do
   vim.g.mapleader = " "
   vim.g.maplocalleader = " "
 
+  -- Skip bundled ftplugin keymaps
+  vim.g.no_plugin_maps = true
+
   -- I wont explain that
   vim.g.have_nerd_font = true
 
