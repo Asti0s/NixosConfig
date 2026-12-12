@@ -1,6 +1,20 @@
 {inputs, ...}: {
-  flake.wrappers.nvim = {pkgs, ...}: {
+  flake.wrappers.nvim = {
+    pkgs,
+    options,
+    config,
+    ...
+  }: {
     imports = [inputs.nix-wrapper-modules.wrapperModules.neovim];
+
+    specMods = {
+      options.runtimePkgs =
+        options.runtimePkgs
+        // {
+          description = "runtimepkgs for specs";
+        };
+    };
+    runtimePkgs = config.specCollect (acc: v: acc ++ (v.runtimePkgs or [])) [];
 
     specs = {
       whichkey = {
@@ -14,6 +28,7 @@
       };
       gitsigns = {
         data = pkgs.vimPlugins.gitsigns-nvim;
+        runtimePkgs = with pkgs; [gitMinimal];
       };
       lualine = {
         data = pkgs.vimPlugins.lualine-nvim;
@@ -24,9 +39,30 @@
       treesitter = {
         data = with pkgs.vimPlugins; [nvim-treesitter.withAllGrammars nvim-treesitter-textobjects];
       };
+      telescope = {
+        data = with pkgs.vimPlugins; [telescope-nvim telescope-fzf-native-nvim telescope-ui-select-nvim];
+        runtimePkgs = with pkgs; [ripgrep fd];
+      };
+      languages = {
+        data = with pkgs.vimPlugins; [nvim-lspconfig conform-nvim nvim-lint];
+        runtimePkgs = with pkgs; [
+          # Lua
+          lua-language-server
+          stylua
+          # Rust
+          rust-analyzer
+          cargo
+          clippy
+          rustfmt
+          rustc
+          # Nix
+          nixd
+          alejandra
+          statix
+          deadnix
+        ];
+      };
     };
-
-    runtimePkgs = with pkgs; [gitMinimal];
 
     hosts = {
       python3.nvim-host.enable = false;

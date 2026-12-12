@@ -35,6 +35,9 @@ do
   -- Enable unro & redo after closing a file
   vim.o.undofile = true
 
+  -- Makes cursor hold faster
+  vim.o.updatetime = 250
+
   -- Makes search case insensitive
   vim.o.ignorecase = true
   -- Makes search case sensitive only when an uppercase is added
@@ -62,6 +65,9 @@ do
 
   -- Asks before discarding unsave buffers instead of failing
   vim.o.confirm = true
+
+  -- Makes the borders rounded:
+  vim.o.winborder = "rounded"
 end
 
 -- Keymaps and autocmds
@@ -70,8 +76,13 @@ do
   -- Why do i even have to configure that -_-
   vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 
+  -- Toggle inlay hints
+  vim.keymap.set("n", "<leader>th", function()
+    vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = 0 }), { bufnr = 0 })
+  end, { desc = "[t]oggle inlay [h]ints" })
+
   vim.diagnostic.config({
-    update_in_insert = true,
+    update_in_insert = false,
     severity_sort = true,
     float = { source = "if_many" },
     underline = true,
@@ -79,26 +90,12 @@ do
     -- Text shows up underneath the line
     virtual_text = false,
     virtual_lines = true,
-
-    -- Auto open the float while jumping
-    jump = {
-      on_jump = function(_, bufnr)
-        vim.diagnostic.open_float({
-          bufnr = bufnr,
-          scope = "cursor",
-          focus = false,
-        })
-      end,
-    },
   })
 
   -- Force diagnostic underline to be curly
   for _, sev in ipairs({ "Error", "Warn", "Info", "Hint", "Ok" }) do
     vim.cmd(("hi DiagnosticUnderline%s gui=undercurl"):format(sev))
   end
-
-  -- Open quickfix list
-  vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
 
   -- CTRL+<hjkl> to navigate between windows
   vim.keymap.set("n", "<C-h>", "<C-w><C-h>", { desc = "Move focus to the left window" })

@@ -1,9 +1,13 @@
-require("which-key").setup({
+local wk = require("which-key")
+
+wk.setup({
   delay = 0,
   icons = { mappings = vim.g.have_nerd_font },
-  spec = {
-    { "<leader>s", group = "[S]earch", mode = { "n", "v" } },
-    { "<leader>t", group = "[T]oggle" },
-    { "<leader>h", group = "[H]unk", mode = { "n", "v" } },
-  },
+})
+
+wk.add({
+  { "<leader>t", group = "[t]oggle" },
+  { "<leader>h", group = "[h]unk", mode = { "n", "v" } },
+  { "<leader>f", group = "[f]ind" },
+  { "gr", group = "LSP", mode = { "n", "x" } },
 })

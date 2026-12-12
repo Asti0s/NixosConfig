@@ -43,7 +43,7 @@ gitsigns.setup({
       "n",
       "<leader>tb",
       gitsigns.toggle_current_line_blame,
-      { desc = "[T]oggle git show [b]lame line", buf = bufnr }
+      { desc = "[t]oggle git show [b]lame line", buf = bufnr }
     )
 
     --- Diff
@@ -52,7 +52,7 @@ gitsigns.setup({
       "n",
       "<leader>tw",
       gitsigns.toggle_word_diff,
-      { desc = "[T]oggle git intra-line [w]ord diff", buf = bufnr }
+      { desc = "[t]oggle git intra-line [w]ord diff", buf = bufnr }
     )
 
     --- Preview
