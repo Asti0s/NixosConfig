@@ -35,22 +35,5 @@
         "x86_64-linux"
         "aarch64-linux"
       ];
-
-      # devshell for the nvim config
-      perSystem = {pkgs, ...}: {
-        devShells.default = pkgs.mkShell {
-          packages = with pkgs; [
-            alejandra
-            lua-language-server
-            luajitPackages.luacheck
-            stylua
-          ];
-
-          shellHook = ''
-            root=$(git rev-parse --show-toplevel 2>/dev/null || echo "$PWD")
-            ln -sfn ${pkgs.neovim-unwrapped}/share/nvim/runtime "$root/modules/wrappers/nvim/.nvim-runtime"
-          '';
-        };
-      };
     };
 }
