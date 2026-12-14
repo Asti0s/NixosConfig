@@ -20,6 +20,9 @@ vim.o.clipboard = "unnamedplus" -- Share systel clipboard
 vim.o.undofile = true
 vim.o.confirm = true
 vim.o.mouse = "a"
+vim.o.autocomplete = true
+vim.o.completeopt = "menuone,noselect,fuzzy,popup"
+vim.o.complete = ".,w,b,u,t,o"
 
 -- Search
 vim.o.ignorecase = true
