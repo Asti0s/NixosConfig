@@ -39,6 +39,9 @@
       treesitter = {
         data = with pkgs.vimPlugins; [nvim-treesitter.withAllGrammars nvim-treesitter-textobjects];
       };
+      theme = {
+        data = with pkgs.vimPlugins; [gruvbox-nvim];
+      };
       fzf-lua = {
         data = pkgs.vimPlugins.fzf-lua;
         runtimePkgs = with pkgs; [fzf ripgrep fd bat];
