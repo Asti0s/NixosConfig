@@ -39,9 +39,9 @@
       treesitter = {
         data = with pkgs.vimPlugins; [nvim-treesitter.withAllGrammars nvim-treesitter-textobjects];
       };
-      telescope = {
-        data = with pkgs.vimPlugins; [telescope-nvim telescope-fzf-native-nvim telescope-ui-select-nvim];
-        runtimePkgs = with pkgs; [ripgrep fd];
+      fzf-lua = {
+        data = pkgs.vimPlugins.fzf-lua;
+        runtimePkgs = with pkgs; [fzf ripgrep fd bat];
       };
       languages = {
         data = with pkgs.vimPlugins; [nvim-lspconfig conform-nvim nvim-lint];
