@@ -47,6 +47,7 @@
         python3
         cargo
         pi-coding-agent
+        (callPackage ../../../pkgs/freehand {})
       ]
       ++ [inputs.dendritic.packages.x86_64-linux.nvim];
   };
