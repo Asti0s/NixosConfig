@@ -1,6 +1,7 @@
 local fzf = require("fzf-lua")
 
 fzf.setup({
+  previewers = { bat = { command = "bat", args = "--color=always --style=numbers,changes --theme gruvbox-dark" } },
   winopts = { preview = { default = "bat" } },
 })
 fzf.register_ui_select()
