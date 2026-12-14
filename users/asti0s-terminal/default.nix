@@ -4,9 +4,7 @@
   ];
 
   home-manager = {
-    sharedModules = [
-      inputs.nvf.homeModules.default
-    ];
+    extraSpecialArgs = {inherit inputs;};
     useGlobalPkgs = true;
     useUserPackages = true;
     users.asti0s = import ./home.nix;

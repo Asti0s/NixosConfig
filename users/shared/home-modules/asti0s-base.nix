@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  inputs,
+  ...
+}: {
   imports = [
     (import ./shell.nix {
       add_tmux = true;
@@ -14,35 +18,37 @@
       name = "Asti0s";
       email = "contact@astios.dev";
     })
-    (import ./nvim.nix {default_editor = true;})
     ./btop.nix
   ];
 
   home = {
     stateVersion = "26.05";
 
-    packages = with pkgs; [
-      nodejs
-      gh
-      wget
-      tree
-      nixfmt
-      nixd
-      dnsutils
-      openssl
-      discordo
-      colmena
-      sops
-      age
-      ssh-to-age
-      jq
-      lazygit
-      alejandra
-      statix
-      deadnix
-      python3
-      cargo
-    ];
+    packages = with pkgs;
+      [
+        nodejs
+        gh
+        wget
+        tree
+        nixfmt
+        nixd
+        dnsutils
+        openssl
+        discordo
+        colmena
+        sops
+        age
+        ssh-to-age
+        jq
+        lazygit
+        alejandra
+        statix
+        deadnix
+        python3
+        cargo
+        pi-coding-agent
+      ]
+      ++ [inputs.dendritic.packages.x86_64-linux.nvim];
   };
 
   programs.direnv = {
