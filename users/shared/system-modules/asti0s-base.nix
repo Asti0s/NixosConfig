@@ -1,7 +1,6 @@
 {
   pkgs,
   inputs,
-  config,
   ...
 }: {
   users.users.asti0s = {
@@ -17,7 +16,6 @@
   };
 
   imports = [
-    inputs.dendritic.modules.nixos.pi-agent
     inputs.sops-nix.nixosModules.sops
   ];
 
@@ -41,12 +39,6 @@
         owner = "asti0s";
       };
     };
-  };
-
-  pi-agent = {
-    openrouterApiKeyFile = config.sops.secrets.OPENROUTER_API_KEY.path;
-    tinyfishApiKeyFile = config.sops.secrets.TINYFISH_API_KEY.path;
-    exaApiKeyFile = config.sops.secrets.EXA_API_KEY.path;
   };
 
   fonts = {
