@@ -7,11 +7,17 @@ vim.api.nvim_create_autocmd("LspAttach", {
       vim.keymap.set("n", keys, func, { buf = args.buf, desc = desc })
     end
 
+    -- Keybinds
     if client and client:supports_method("textDocument/definition", args.buf) then
       nmap("gd", vim.lsp.buf.definition, "[g]oto [d]efinition")
     end
     if client and client:supports_method("textDocument/declaration", args.buf) then
       nmap("gD", vim.lsp.buf.declaration, "[g]oto [D]eclaration")
+    end
+
+    -- Add inlay hints
+    if client and client:supports_method("textDocument/inlayHint") then
+      vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
     end
 
     -- Highlight references of the word the cursor is on

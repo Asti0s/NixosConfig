@@ -3,6 +3,8 @@ require("conform").setup({
     lua = { "stylua" },
     rust = { "rustfmt" },
     nix = { "alejandra" },
+    json = { "prettier" },
+    jsonc = { "prettier" },
   },
-  format_on_save = { lsp_format = "fallback" },
+  format_on_save = { lsp_format = "fallback", timeout_ms = 1000 },
 })

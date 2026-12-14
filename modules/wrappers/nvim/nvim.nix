@@ -60,6 +60,9 @@
           alejandra
           statix
           deadnix
+          # JSON
+          vscode-json-languageserver
+          prettier
         ];
       };
     };

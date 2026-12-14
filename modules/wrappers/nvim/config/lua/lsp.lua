@@ -1,4 +1,4 @@
-vim.lsp.enable({ "lua_ls", "rust_analyzer", "nixd" })
+vim.lsp.enable({ "lua_ls", "rust_analyzer", "nixd", "jsonls" })
 
 local flake = "/home/asti0s/NixosConfig"
 vim.lsp.config("nixd", {
@@ -7,6 +7,14 @@ vim.lsp.config("nixd", {
     nixd = {
       nixpkgs = { expr = ("import (builtins.getFlake %q).inputs.nixpkgs { }"):format(flake) },
       formatting = { command = { "alejandra" } },
+    },
+  },
+})
+
+vim.lsp.config("jsonls", {
+  settings = {
+    json = {
+      validate = { enable = true },
     },
   },
 })
