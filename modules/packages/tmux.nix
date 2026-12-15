@@ -7,7 +7,6 @@
     terminal = "tmux-256color";
     allowPassthrough = true;
 
-    # 1 is more ergonomic than 0 on the keyboard
     baseIndex = 1;
     paneBaseIndex = 1;
 

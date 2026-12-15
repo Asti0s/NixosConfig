@@ -2,7 +2,12 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     import-tree.url = "github:denful/import-tree";
+    den.url = "github:denful/den";
     flake-parts.url = "github:hercules-ci/flake-parts";
+    hjem = {
+      url = "github:feel-co/hjem";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nix-wrapper-modules = {
       url = "github:nix-community/nix-wrapper-modules";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -26,14 +31,12 @@
   };
   outputs = inputs:
     inputs.flake-parts.lib.mkFlake {inherit inputs;} {
-      imports = [
-        inputs.flake-parts.flakeModules.modules
-        inputs.nix-wrapper-modules.flakeModules.wrappers
-        (inputs.import-tree ./modules)
-      ];
-      systems = [
-        "x86_64-linux"
-        "aarch64-linux"
+      imports = with inputs; [
+        (import-tree ./modules)
+        flake-parts.flakeModules.modules
+        nix-wrapper-modules.flakeModules.wrappers
+        den.flakeModule
+        den.flakeModules.strict
       ];
     };
 }
