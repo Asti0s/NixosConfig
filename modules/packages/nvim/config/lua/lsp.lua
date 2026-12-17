@@ -28,6 +28,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 --------------------------------
 -- Python
 --------------------------------
+
 vim.lsp.config("ruff", {
   init_options = {
     settings = {
@@ -36,27 +37,44 @@ vim.lsp.config("ruff", {
     },
   },
 })
+
 vim.lsp.enable({ "ruff", "ty" })
 
 --------------------------------
 -- Nix
 --------------------------------
-local flake = "/home/asti0s/NixosConfig"
-vim.lsp.config("nixd", {
+
+vim.lsp.config("nil_ls", {
+  cmd = { "nil" },
+  filetypes = { "nix" },
   root_markers = { "flake.nix", ".git" },
-  settings = {
-    nixd = {
-      nixpkgs = { expr = ("import (builtins.getFlake %q).inputs.nixpkgs { }"):format(flake) },
-      formatting = { command = { "alejandra" } },
-    },
-  },
+  on_attach = function(client)
+    client.server_capabilities.completionProvider = nil
+    client.server_capabilities.documentFormattingProvider = false
+  end,
 })
 
-vim.lsp.enable("nixd")
+vim.lsp.config("nixd", {
+  cmd = { "nixd" },
+  filetypes = { "nix" },
+  root_markers = { "flake.nix", ".git" },
+  on_attach = function(client)
+    client.server_capabilities.codeActionProvider = nil
+    client.server_capabilities.definitionProvider = false
+    client.server_capabilities.documentFormattingProvider = false
+    client.server_capabilities.hoverProvider = false
+    client.server_capabilities.renameProvider = false
+    client.server_capabilities.referencesProvider = false
+    client.handlers["textDocument/publishDiagnostics"] = function() end
+  end,
+})
+
+vim.lsp.enable({ "nixd", "nil_ls" })
 
 --------------------------------
 -- JSON
 --------------------------------
+
 vim.lsp.config("jsonls", {
   settings = {
     json = {
@@ -64,11 +82,13 @@ vim.lsp.config("jsonls", {
     },
   },
 })
+
 vim.lsp.enable("jsonls")
 
 --------------------------------
 -- Lua
 --------------------------------
+
 vim.lsp.config("lua_ls", {
   on_init = function(client)
     if client.workspace_folders then
@@ -98,11 +118,13 @@ vim.lsp.config("lua_ls", {
     })
   end,
 })
+
 vim.lsp.enable("lua_ls")
 
 --------------------------------
 -- Rust
 --------------------------------
+
 vim.lsp.config("rust_analyzer", {
   settings = {
     ["rust-analyzer"] = {
@@ -115,4 +137,5 @@ vim.lsp.config("rust_analyzer", {
     },
   },
 })
+
 vim.lsp.enable("rust_analyzer")

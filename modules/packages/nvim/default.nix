@@ -112,6 +112,7 @@
           rustc
           # Nix
           nixd
+          nil
           alejandra
           statix
           deadnix
