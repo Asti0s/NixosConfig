@@ -118,6 +118,9 @@
           # JSON
           vscode-json-languageserver
           prettier
+          # Python
+          ruff
+          ty
         ];
       };
     };

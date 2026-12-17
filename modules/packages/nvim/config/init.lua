@@ -5,7 +5,6 @@ vim.loader.enable()
 require("configs")
 require("keymaps")
 require("lsp")
-require("autocmds")
 
 -- Plugins
 require("plugins.gitsigns")

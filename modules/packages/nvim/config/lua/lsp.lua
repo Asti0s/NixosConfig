@@ -1,5 +1,46 @@
-vim.lsp.enable({ "lua_ls", "rust_analyzer", "nixd", "jsonls" })
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(args)
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    local nmap = function(keys, func, desc)
+      vim.keymap.set("n", keys, func, { buf = args.buf, desc = desc })
+    end
 
+    -- Keybinds
+    if client and client:supports_method("textDocument/definition", args.buf) then
+      nmap("gd", vim.lsp.buf.definition, "[g]oto [d]efinition")
+    end
+    if client and client:supports_method("textDocument/declaration", args.buf) then
+      nmap("gD", vim.lsp.buf.declaration, "[g]oto [D]eclaration")
+    end
+
+    -- Add completions
+    if client and client:supports_method("textDocument/completion", args.buf) then
+      vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
+    end
+
+    -- Add inlay hints
+    if client and client:supports_method("textDocument/inlayHint") then
+      vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
+    end
+  end,
+})
+
+--------------------------------
+-- Python
+--------------------------------
+vim.lsp.config("ruff", {
+  init_options = {
+    settings = {
+      lint = { enable = true },
+      organizeImports = true,
+    },
+  },
+})
+vim.lsp.enable({ "ruff", "ty" })
+
+--------------------------------
+-- Nix
+--------------------------------
 local flake = "/home/asti0s/NixosConfig"
 vim.lsp.config("nixd", {
   root_markers = { "flake.nix", ".git" },
@@ -11,6 +52,11 @@ vim.lsp.config("nixd", {
   },
 })
 
+vim.lsp.enable("nixd")
+
+--------------------------------
+-- JSON
+--------------------------------
 vim.lsp.config("jsonls", {
   settings = {
     json = {
@@ -18,7 +64,11 @@ vim.lsp.config("jsonls", {
     },
   },
 })
+vim.lsp.enable("jsonls")
 
+--------------------------------
+-- Lua
+--------------------------------
 vim.lsp.config("lua_ls", {
   on_init = function(client)
     if client.workspace_folders then
@@ -31,7 +81,7 @@ vim.lsp.config("lua_ls", {
       end
     end
 
-    client.config.settings.Lua = vim.tbl_deep_extend("force", client.config.settings.Lua, {
+    client.config.settings.Lua = vim.tbl_deep_extend("force", client.config.settings, {
       runtime = {
         version = "LuaJIT",
         path = { "lua/?.lua", "lua/?/init.lua" },
@@ -45,11 +95,14 @@ vim.lsp.config("lua_ls", {
         },
       },
       telemetry = { enable = false },
-      format = { enable = false },
     })
   end,
 })
+vim.lsp.enable("lua_ls")
 
+--------------------------------
+-- Rust
+--------------------------------
 vim.lsp.config("rust_analyzer", {
   settings = {
     ["rust-analyzer"] = {
@@ -62,12 +115,4 @@ vim.lsp.config("rust_analyzer", {
     },
   },
 })
-
-vim.api.nvim_create_autocmd("LspAttach", {
-  callback = function(args)
-    local client = vim.lsp.get_client_by_id(args.data.client_id)
-    if client and client:supports_method("textDocument/completion", args.buf) then
-      vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
-    end
-  end,
-})
+vim.lsp.enable("rust_analyzer")
