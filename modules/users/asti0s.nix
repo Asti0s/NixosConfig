@@ -5,6 +5,7 @@
       batteries.define-user
       aspects.pi-agent
       aspects.zsh
+      aspects.nvim
     ];
 
     user = {
