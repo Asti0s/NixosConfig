@@ -13,10 +13,17 @@
     schema.user.includes = [den.policies.expose-user-secrets];
 
     aspects.secrets = {lib, ...}: {
-      settings.keyFile = lib.mkOption {
-        type = lib.types.path;
-        default = null;
-        description = "The place to find the sops key that will decrypt the secrets";
+      settings = {
+        keyFile = lib.mkOption {
+          type = lib.types.path;
+          default = null;
+          description = "The place to find the sops key that will decrypt the secrets";
+        };
+        sopsFile = lib.mkOption {
+          type = lib.types.path;
+          default = null;
+          description = "The place to find the file the file containing the secrets";
+        };
       };
 
       os = {
@@ -30,7 +37,7 @@
         sops = {
           age.keyFile = host.settings.secrets.keyFile;
           useSystemdActivation = true;
-          defaultSopsFile = ./secrets.json;
+          defaultSopsFile = host.settings.secrets.sopsFile;
           secrets = lib.mkMerge secrets;
         };
       };

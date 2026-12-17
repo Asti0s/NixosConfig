@@ -14,6 +14,7 @@
 
     hjem = {
       enable = true;
+      clobberFiles = true;
     };
   };
 }
