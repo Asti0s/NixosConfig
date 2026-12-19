@@ -5,11 +5,15 @@
   ...
 }: {
   den = {
-    hosts.x86_64-linux.vm.users.asti0s.classes = ["hjem"];
+    hosts.x86_64-linux.vm = {
+      users.asti0s = {};
+      settings.disk.device = "/dev/vda";
+    };
 
     aspects.vm = {
       includes = with den; [
         batteries.hostname
+        aspects.disk
         aspects.nix-store-optimization
         aspects.nix-experimental-features
         aspects.nixpkgs-allow-unfree
@@ -21,12 +25,16 @@
 
         system.stateVersion = "27.05";
 
-        virtualisation.vmVariant.virtualisation = {
+        boot.loader = {
+          systemd-boot.enable = true;
+          efi.canTouchEfiVariables = true;
+        };
+
+        virtualisation.vmVariantWithDisko.virtualisation = {
           graphics = false;
           qemu.forceAccel = true;
           memorySize = 8192;
           cores = 8;
-          diskSize = 20480;
         };
 
         security.nix-secrets = {

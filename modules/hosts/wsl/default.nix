@@ -5,7 +5,7 @@
 }: {
   den = {
     hosts.x86_64-linux.wsl = {
-      users.jeune_cadre_dynamique.classes = ["hjem"];
+      users.asti0s = {};
       wsl.enable = true;
     };
 
