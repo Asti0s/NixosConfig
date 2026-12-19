@@ -1,4 +1,8 @@
-{den, ...}: {
+{
+  den,
+  inputs,
+  ...
+}: {
   den = {
     hosts.x86_64-linux.wsl = {
       users.jeune_cadre_dynamique.classes = ["hjem"];
@@ -14,7 +18,12 @@
         aspects.locale-fr
       ];
 
-      wsl = {
+      nixos = {
+        imports = with inputs; [
+          nixos-wsl.nixosModules.default
+          nix-secrets.nixosModules.default
+        ];
+
         system.stateVersion = "27.05";
       };
     };
