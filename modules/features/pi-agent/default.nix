@@ -57,7 +57,7 @@
         ".pi/agent/APPEND_SYSTEM.md".text = ''
           Never read or write any file unless you have been asked for
           Ask for the user approval before editing anything
-          If you need to test something temporary, do it in /tpm and avoid leaving traces of your tests
+          If you need to test something temporary, do it in /tmp and avoid leaving traces of your tests
         '';
         ".pi/agent/skills/tavily-search/SKILL.md".source = ./skills/tavily-search.md;
       };
