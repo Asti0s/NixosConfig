@@ -21,6 +21,11 @@
   in {
     imports = [inputs.nix-wrapper-modules.wrapperModules.zsh];
 
+    hmSessionVariables = "${pkgs.writeText "session-vars" ''
+      [ -f "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh" ] && . "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh"
+      [ -f "$HOME/.config/hjem/session-vars.sh" ] && . "$HOME/.config/hjem/session-vars.sh"
+    ''}";
+
     runtimePkgs = [
       pkgs.eza
       pkgs.bat
@@ -72,8 +77,7 @@
         HIST_VERIFY \
         HIST_FIND_NO_DUPS \
         HIST_NO_STORE \
-        HIST_FCNTL_LOCK \
-        SHARE_HISTORY \
+        INC_APPEND_HISTORY \
         EXTENDED_HISTORY
 
 

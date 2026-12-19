@@ -10,6 +10,8 @@
       aspects.pi-agent
       aspects.zsh
       aspects.nvim
+      aspects.git
+      aspects.proton-pass-ssh-agent
     ];
 
     user.initialPassword = "changeme";
@@ -23,6 +25,11 @@
 
       enable = true;
       clobberFiles = true;
+
+      gitIdentity = {
+        email = "contact@astios.dev";
+        name = "asti0s";
+      };
 
       security.nix-secrets = {
         enable = true;
