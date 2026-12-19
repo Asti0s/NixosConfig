@@ -12,6 +12,8 @@
       aspects.nvim
       aspects.git
       aspects.proton-pass-ssh-agent
+      aspects.cli-tools
+      aspects.dev-tools
     ];
 
     user.initialPassword = "changeme";

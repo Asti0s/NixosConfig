@@ -28,7 +28,7 @@
       };
       gitsigns = {
         data = pkgs.vimPlugins.gitsigns-nvim;
-        runtimePkgs = with pkgs; [gitMinimal];
+        runtimePkgs = with pkgs; [git];
       };
       lualine = {
         data = pkgs.vimPlugins.lualine-nvim;

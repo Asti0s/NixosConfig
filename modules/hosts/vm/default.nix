@@ -24,7 +24,7 @@
         virtualisation.vmVariant.virtualisation = {
           graphics = false;
           qemu.forceAccel = true;
-          memorySize = 9192;
+          memorySize = 8192;
           cores = 8;
           diskSize = 20480;
         };
