@@ -1,19 +1,25 @@
 {
   den,
-  inputs,
   lib,
   ...
 }: {
   den = {
     hosts.x86_64-linux.vm = {
       users.asti0s = {};
-      settings.disk.device = "/dev/vda";
+      settings = {
+        disk.device = "/dev/vda";
+        secrets = {
+          storageFolder = ./secrets;
+          agePubKeyFile = ./age.pub;
+        };
+      };
     };
 
     aspects.vm = {
       includes = with den; [
         batteries.hostname
-        aspects.disk
+        aspects.disk.with-impermanence
+        aspects.secrets.for-host
         aspects.nix-store-optimization
         aspects.nix-experimental-features
         aspects.nixpkgs-allow-unfree
@@ -21,8 +27,6 @@
       ];
 
       nixos = {
-        imports = [inputs.nix-secrets.nixosModules.default];
-
         system.stateVersion = "27.05";
 
         boot.loader = {
@@ -35,14 +39,6 @@
           qemu.forceAccel = true;
           memorySize = 8192;
           cores = 8;
-        };
-
-        security.nix-secrets = {
-          enable = true;
-          storage = ./secrets;
-          identityPaths = ["/var/lib/sops-nix/key"];
-          recipientAliases.vm = lib.trim (builtins.readFile ./age.pub);
-          defaultRecipients = ["vm"];
         };
       };
     };

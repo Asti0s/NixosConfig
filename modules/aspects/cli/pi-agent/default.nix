@@ -1,15 +1,30 @@
 {
-  den.aspects.pi-agent = {user, ...}: {
+  den.aspects.pi-agent = {
+    preserveHome = {user, ...}: {
+      login = user.userName;
+      directories = [
+        ".pi/agent/sessions"
+        ".pi/agent/bin"
+        ".pi/agent/npm"
+      ];
+    };
+
     hjem = {
       config,
+      osConfig,
       pkgs,
       lib,
+      user,
       ...
     }: {
       security.nix-secrets = {
         secrets = {
-          OPENROUTER_API_KEY = {};
-          TAVILY_API_KEY = {};
+          OPENROUTER_API_KEY.path = "/run/user/${
+            toString osConfig.users.users.${user.userName}.uid
+          }/pi/openrouter-api-key";
+          TAVILY_API_KEY.path = "/run/user/${
+            toString osConfig.users.users.${user.userName}.uid
+          }/pi/tavily-api-key";
         };
 
         templates."tavily/config.json" = {
@@ -22,7 +37,10 @@
         };
       };
 
-      packages = with pkgs; [pi-coding-agent nodejs];
+      packages = with pkgs; [
+        pi-coding-agent
+        nodejs
+      ];
       files = {
         ".pi/agent/settings.json" = {
           generator = lib.generators.toJSON {};
@@ -51,7 +69,9 @@
           generator = lib.generators.toJSON {};
           value = {
             "$schema" = "https://pi.dev/schemas/models.schema.json";
-            providers.openrouter.apiKey = "!cat ${config.security.nix-secrets.secrets.OPENROUTER_API_KEY.path}";
+            providers.openrouter.apiKey = "!cat /run/user/${
+              toString osConfig.users.users.${user.userName}.uid
+            }/pi/openrouter-api-key";
           };
         };
         ".pi/agent/APPEND_SYSTEM.md".text = ''

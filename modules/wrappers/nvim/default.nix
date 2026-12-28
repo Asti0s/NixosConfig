@@ -28,66 +28,70 @@
       };
       gitsigns = {
         data = pkgs.vimPlugins.gitsigns-nvim;
-        runtimePkgs = with pkgs; [git];
       };
       lualine = {
         data = pkgs.vimPlugins.lualine-nvim;
       };
       notifications = {
-        data = with pkgs.vimPlugins; [fidget-nvim nvim-notify];
+        data = with pkgs.vimPlugins; [
+          fidget-nvim
+          nvim-notify
+        ];
       };
       treesitter = {
         data = with pkgs.vimPlugins; [
-          (nvim-treesitter.withPlugins (p:
-            with p; [
-              # Code
-              c
-              cpp
-              rust
-              lua
-              python
-              bash
-              nix
-              javascript
-              typescript
-              tsx
-              html
-              css
-              scss
-              sql
-              prisma
-              glsl
-              hlsl
-              slang
-              asm
-              solidity
+          (nvim-treesitter.withPlugins (
+            p:
+              with p; [
+                # Code
+                c
+                cpp
+                rust
+                lua
+                python
+                bash
+                nix
+                javascript
+                typescript
+                tsx
+                html
+                css
+                scss
+                sql
+                prisma
+                glsl
+                hlsl
+                slang
+                asm
+                solidity
 
-              # Build tools & editor config
-              vim
-              make
-              just
-              dockerfile
-              cmake
+                # Build tools & editor config
+                vim
+                make
+                just
+                dockerfile
+                cmake
 
-              # Data formats
-              json
-              json5
-              csv
-              toml
-              xml
-              yaml
+                # Data formats
+                json
+                json5
+                csv
+                toml
+                xml
+                yaml
 
-              # Meta, version control & doc
-              regex
-              comment
-              printf
-              diff
-              gitignore
-              markdown
-              markdown_inline
-              mermaid
-              latex
-            ]))
+                # Meta, version control & doc
+                regex
+                comment
+                printf
+                diff
+                gitignore
+                markdown
+                markdown_inline
+                mermaid
+                latex
+              ]
+          ))
           nvim-treesitter-textobjects
         ];
       };
@@ -96,10 +100,19 @@
       };
       fzf-lua = {
         data = pkgs.vimPlugins.fzf-lua;
-        runtimePkgs = with pkgs; [fzf ripgrep fd bat];
+        runtimePkgs = with pkgs; [
+          fzf
+          ripgrep
+          fd
+          bat
+        ];
       };
       languages = {
-        data = with pkgs.vimPlugins; [nvim-lspconfig conform-nvim nvim-lint];
+        data = with pkgs.vimPlugins; [
+          nvim-lspconfig
+          conform-nvim
+          nvim-lint
+        ];
         runtimePkgs = with pkgs; [
           # Lua
           lua-language-server
