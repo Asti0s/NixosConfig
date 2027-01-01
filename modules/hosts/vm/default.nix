@@ -1,29 +1,16 @@
-{
-  den,
-  lib,
-  ...
-}: {
+{den, ...}: {
   den = {
     hosts.x86_64-linux.vm = {
       users.asti0s = {};
-      settings = {
-        disk.device = "/dev/vda";
-        secrets = {
-          storageFolder = ./secrets;
-          agePubKeyFile = ./age.pub;
-        };
-      };
+      settings.disk.device = "/dev/vda";
     };
 
     aspects.vm = {
       includes = with den; [
         batteries.hostname
-        aspects.disk.with-impermanence
-        aspects.secrets.for-host
-        aspects.nix-store-optimization
-        aspects.nix-experimental-features
-        aspects.nixpkgs-allow-unfree
+        aspects.core
         aspects.locale-fr
+        aspects.disk.with-impermanence
       ];
 
       nixos = {
@@ -33,6 +20,8 @@
           systemd-boot.enable = true;
           efi.canTouchEfiVariables = true;
         };
+
+        systemd.services.NetworkManager-wait-online.enable = false;
 
         virtualisation.vmVariantWithDisko.virtualisation = {
           graphics = false;

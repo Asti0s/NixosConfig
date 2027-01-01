@@ -10,33 +10,10 @@
     };
 
     hjem = {
-      config,
-      osConfig,
       pkgs,
       lib,
-      user,
       ...
     }: {
-      security.nix-secrets = {
-        secrets = {
-          OPENROUTER_API_KEY.path = "/run/user/${
-            toString osConfig.users.users.${user.userName}.uid
-          }/pi/openrouter-api-key";
-          TAVILY_API_KEY.path = "/run/user/${
-            toString osConfig.users.users.${user.userName}.uid
-          }/pi/tavily-api-key";
-        };
-
-        templates."tavily/config.json" = {
-          path = "${config.directory}/.tavily/config.json";
-          content = ''
-            {
-              "api_key": "${config.security.nix-secrets.secrets.TAVILY_API_KEY}"
-            }
-          '';
-        };
-      };
-
       packages = with pkgs; [
         pi-coding-agent
         nodejs
@@ -63,15 +40,6 @@
             defaultThinkingLevel = "high";
             compaction.enabled = false;
             defaultProjectTrust = "always";
-          };
-        };
-        ".pi/agent/models.json" = {
-          generator = lib.generators.toJSON {};
-          value = {
-            "$schema" = "https://pi.dev/schemas/models.schema.json";
-            providers.openrouter.apiKey = "!cat /run/user/${
-              toString osConfig.users.users.${user.userName}.uid
-            }/pi/openrouter-api-key";
           };
         };
         ".pi/agent/APPEND_SYSTEM.md".text = ''

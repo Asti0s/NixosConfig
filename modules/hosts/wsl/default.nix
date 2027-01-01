@@ -12,9 +12,7 @@
     aspects.wsl = {
       includes = with den; [
         batteries.hostname
-        aspects.nix-store-optimization
-        aspects.nix-experimental-features
-        aspects.nixpkgs-allow-unfree
+        aspects.core
         aspects.locale-fr
       ];
 

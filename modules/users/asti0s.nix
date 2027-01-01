@@ -7,10 +7,6 @@
           name = "asti0s";
           email = "contact@astios.dev";
         };
-        secrets = {
-          storageFolder = ./secrets;
-          agePubKeyFile = ./age.pub;
-        };
       };
     };
 
@@ -22,8 +18,7 @@
         aspects.zsh
         aspects.nvim
         aspects.git
-        aspects.proton-pass-cli
-        aspects.secrets.for-user
+        aspects.asti0s-secrets
         aspects.cli-tools
         aspects.dev-tools
       ];

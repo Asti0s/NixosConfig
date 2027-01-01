@@ -140,7 +140,6 @@
                   content = {
                     type = "luks";
                     name = "crypted";
-                    passwordFile = "${./luks-password.txt}";
                     settings.allowDiscards = true;
                     content = {
                       type = "btrfs";
